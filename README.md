@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Campusly — Campus Event Management System
 A responsive full-stack campus event system built with **React + Vite**, **Node.js + Express**, and **MySQL**.
 
@@ -69,3 +70,6 @@ Open the Vite URL, usually `http://localhost:5173`.
 
 ## Notes
 This is a local college-project starter, not a production deployment. For production, use HTTPS, rate limiting, stronger account lifecycle controls, audit logging, and deployment-specific secret management. Image links require an internet connection; the app's layout and demo event cards still render without API data.
+=======
+# College-Event-Management
+>>>>>>> 2236895e735cd88d52daffb94d72244c48dba6db
