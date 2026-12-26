@@ -1,75 +1,205 @@
-<<<<<<< HEAD
-# Campusly — Campus Event Management System
-A responsive full-stack campus event system built with **React + Vite**, **Node.js + Express**, and **MySQL**.
+# 🎓 College Event Management System
 
-## Features
-**Students:** create an account, sign in, browse/search/filter events, view event details, register, view My Registrations, and cancel registrations. The API prevents duplicate registrations, full-event registrations, and registration after the deadline.
+## 📌 Project Overview
 
-**Faculty:** sign in, create/edit/delete events, view registered students, and export registrants as CSV. Event capacity cannot be reduced below the number already registered.
+The College Event Management System is a full-stack web application designed to simplify the management of college events and student registrations.
 
-**Design:** responsive campus dashboard, event cards, category chips, event details, modals, mobile navigation and polished lavender/mint/cream visual styling. Demo event cards are available before the backend is connected.
+The system provides a centralized platform where students can explore upcoming events, view event details, register for events, and manage their registrations. Faculty members can create and manage events and view registered participants.
 
-## Requirements
-Node.js 20+ recommended, npm, and MySQL 8+ (or compatible MariaDB).
+The project replaces traditional methods such as paper forms, notice boards, and manual spreadsheets with a digital event management platform.
 
-## 1. Create database
-Start MySQL, open a terminal in the project root, then run:
-```bash
-mysql -u root -p < database/schema.sql
+## ✨ Features
+
+### Student Module
+- Student registration and login.
+- Browse available and upcoming events.
+- View event descriptions, dates, venues, and categories.
+- Register for events.
+- Cancel event registrations.
+- View registered events.
+
+### Faculty Module
+- Faculty login.
+- Create new events.
+- Update existing event details.
+- Delete events.
+- View registered students and participant lists.
+
+### System Features
+- Role-based access control.
+- Responsive user interface.
+- REST API integration.
+- MySQL database integration.
+- Input validation.
+- Centralized event and registration management.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend build tool |
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript | Application logic |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MySQL | Database management |
+| Git and GitHub | Version control |
+
+## 🏗️ System Architecture
+
+```text
+       Student / Faculty
+              |
+              v
+     React.js + Vite Frontend
+              |
+              v
+     Node.js + Express API
+              |
+              v
+         MySQL Database
 ```
-Or execute `database/schema.sql` in MySQL Workbench. It creates the database, tables, and sample events.
 
-## 2. Start backend
+## 🗄️ Database Overview
+
+The database manages the following information:
+
+- User accounts and roles.
+- Event details.
+- Student registrations.
+- Event participants.
+
+Relationships between users, events, and registrations help maintain consistent records.
+
+## 📋 Event Categories
+
+- Technical workshops
+- Hackathons
+- Seminars
+- Cultural programmes
+- Sports competitions
+- Academic activities
+
+## ⚙️ Prerequisites
+
+Install the following software before running the project:
+
+- Node.js and npm
+- MySQL Server or XAMPP
+- Git
+- Visual Studio Code (optional)
+- A modern web browser
+
+## 🚀 Installation and Setup
+
+### Step 1: Clone the Repository
+
 ```bash
-cd server
+git clone https://github.com/2498Muskan/College-Event-Management.git
+cd College-Event-Management
 ```
-Copy `.env.example` to `.env` and edit `DB_USER`, `DB_PASSWORD`, and `JWT_SECRET` for your machine. In Windows PowerShell, copy it with `Copy-Item .env.example .env`.
 
-Then:
+### Step 2: Set Up the Database
+
+1. Start MySQL using XAMPP or your local MySQL server.
+2. Open phpMyAdmin or MySQL Workbench.
+3. Create the database required by the backend.
+4. Import the project's SQL schema if provided.
+5. Configure the database connection using your local credentials.
+
+### Step 3: Run the Backend
+
+Open a terminal in the backend folder containing `package.json`.
+
 ```bash
 npm install
-npm run seed:faculty
-npm run dev
 ```
-API: `http://localhost:5000/api` — health check: `http://localhost:5000/api/health`.
 
-Example seeded faculty login (change before using outside a local demo):
-- Email: `faculty@campusly.edu`
-- Password: `Campusly@123`
+Configure the environment variables according to the backend configuration, including the MySQL connection settings.
 
-The seeding command reads `SEED_FACULTY_EMAIL` and `SEED_FACULTY_PASSWORD` from `server/.env`. Faculty accounts are not publicly self-registered; only student accounts can use the registration form.
+Check the available scripts:
 
-## 3. Start React frontend
-Open a second terminal:
 ```bash
-cd client
+npm run
 ```
-Copy `.env.example` to `.env` (PowerShell: `Copy-Item .env.example .env`), then:
+
+Start the backend using the appropriate script defined in `package.json`.
+
+### Step 4: Run the Frontend
+
+Open another terminal in the frontend folder containing `package.json`.
+
 ```bash
 npm install
 npm run dev
 ```
-Open the Vite URL, usually `http://localhost:5173`.
 
-## 4. Quick demo checklist
-1. Visit the frontend and browse event cards.
-2. Sign up as a student, open an event, and register.
-3. Open **My registrations**, then try cancelling the registration.
-4. Sign out and sign in using the seeded faculty credentials.
-5. Open **Manage events** to create/edit/delete events and view/export registrants.
-6. Verify API health at `/api/health`.
+### Step 5: Open the Application
 
-## API endpoints
-- `POST /api/auth/register` — student registration
-- `POST /api/auth/login` — login
-- `GET /api/events` and `GET /api/events/:id` — event discovery/details
-- `POST /api/events`, `PUT /api/events/:id`, `DELETE /api/events/:id` — faculty event CRUD
-- `GET /api/events/:id/registrations` — faculty registrant list
-- `GET /api/registrations/mine` — student registrations
-- `POST /api/events/:id/register` and `DELETE /api/events/:id/register` — registration/cancellation
+Open the local URL displayed in the frontend terminal.
 
-## Notes
-This is a local college-project starter, not a production deployment. For production, use HTTPS, rate limiting, stronger account lifecycle controls, audit logging, and deployment-specific secret management. Image links require an internet connection; the app's layout and demo event cards still render without API data.
-=======
-# College-Event-Management
->>>>>>> 2236895e735cd88d52daffb94d72244c48dba6db
+Vite commonly uses:
+
+http://localhost:5173
+
+Make sure the backend server and MySQL are running while using the application.
+
+## 🔄 Application Workflow
+
+### Student Workflow
+
+1. Register or log in.
+2. Browse available events.
+3. Select an event.
+4. View event details.
+5. Register for the event.
+6. View or cancel the registration.
+
+### Faculty Workflow
+
+1. Log in as faculty.
+2. Access event management.
+3. Create or update events.
+4. View participant lists.
+5. Manage existing events.
+
+## 📸 Screenshots
+
+Add screenshots of the following pages:
+
+- Home page
+- Student registration and login
+- Event listing page
+- Event details page
+- Student dashboard
+- Faculty dashboard
+- Event management page
+- Participant list
+
+## 🎯 Project Objectives
+
+- Digitize college event management.
+- Reduce manual registration work.
+- Improve communication between students and faculty.
+- Maintain organized event and participant records.
+- Make event information easily accessible.
+- Simplify event creation and management.
+
+## 🔮 Future Enhancements
+
+- Email notifications and event reminders.
+- QR code-based attendance.
+- Event feedback and ratings.
+- Certificate generation.
+- Calendar integration.
+- Event analytics and reporting.
+
+## 🤝 Contributing
+
+Contributions are welcome. Fork the repository, create a new branch, make your changes, and submit a pull request.
+
+## 🔗 GitHub Repository
+
+(https://github.com/2498Muskan/College-Event-Management/tree/main)
