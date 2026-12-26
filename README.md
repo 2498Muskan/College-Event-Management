@@ -165,19 +165,6 @@ Make sure the backend server and MySQL are running while using the application.
 4. View participant lists.
 5. Manage existing events.
 
-## 📸 Screenshots
-
-Add screenshots of the following pages:
-
-- Home page
-- Student registration and login
-- Event listing page
-- Event details page
-- Student dashboard
-- Faculty dashboard
-- Event management page
-- Participant list
-
 ## 🎯 Project Objectives
 
 - Digitize college event management.
